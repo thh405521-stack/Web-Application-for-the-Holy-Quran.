@@ -1,0 +1,56 @@
+{
+  "name": "Quran — Premium Reading Experience",
+  "short_name": "Quran",
+  "description": "A Premium Islamic PWA for Reading & Reflecting on the Holy Quran",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0e27",
+  "theme_color": "#0a0e27",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["education", "lifestyle", "books"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%230a0e27' width='192' height='192'/><circle cx='96' cy='96' r='80' fill='%2310b981' opacity='0.1'/><path d='M96 32 L128 64 L96 96 L64 64 Z' fill='%2310b981'/><path d='M96 96 L128 128 L96 160 L64 128 Z' fill='%2310b981' opacity='0.5'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%230a0e27' width='512' height='512'/><circle cx='256' cy='256' r='220' fill='%2310b981' opacity='0.1'/><path d='M256 80 L336 160 L256 240 L176 160 Z' fill='%2310b981'/><path d='M256 240 L336 320 L256 400 L176 320 Z' fill='%2310b981' opacity='0.5'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Continue Reading",
+      "short_name": "Continue",
+      "description": "Continue where you left off",
+      "url": "/?page=reader",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><text y='.9em' font-size='96'>📖</text></svg>",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Search Quran",
+      "short_name": "Search",
+      "description": "Search the Holy Quran",
+      "url": "/?page=search",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><text y='.9em' font-size='96'>🔍</text></svg>",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

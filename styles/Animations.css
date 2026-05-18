@@ -1,0 +1,497 @@
+/* ============================================
+   ANIMATIONS & TRANSITIONS
+   Smooth, GPU-optimized premium effects
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(20px);
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* STAGGER ANIMATIONS */
+.page.active > * {
+    animation: slideUp var(--transition-base) ease-out;
+}
+
+.page.active > *:nth-child(1) { animation-delay: 0ms; }
+.page.active > *:nth-child(2) { animation-delay: 100ms; }
+.page.active > *:nth-child(3) { animation-delay: 200ms; }
+.page.active > *:nth-child(4) { animation-delay: 300ms; }
+.page.active > *:nth-child(5) { animation-delay: 400ms; }
+
+/* HOVER EFFECTS */
+.surah-item {
+    animation-fill-mode: backwards;
+}
+
+.surah-item:nth-child(1) { animation-delay: 0ms; }
+.surah-item:nth-child(2) { animation-delay: 50ms; }
+.surah-item:nth-child(3) { animation-delay: 100ms; }
+.surah-item:nth-child(4) { animation-delay: 150ms; }
+.surah-item:nth-child(5) { animation-delay: 200ms; }
+.surah-item:nth-child(6) { animation-delay: 250ms; }
+.surah-item:nth-child(7) { animation-delay: 300ms; }
+.surah-item:nth-child(8) { animation-delay: 350ms; }
+
+.stat-card {
+    animation-fill-mode: backwards;
+}
+
+.stat-card:nth-child(1) { animation-delay: 100ms; }
+.stat-card:nth-child(2) { animation-delay: 150ms; }
+.stat-card:nth-child(3) { animation-delay: 200ms; }
+.stat-card:nth-child(4) { animation-delay: 250ms; }
+
+/* AYAH HIGHLIGHT ANIMATION */
+.ayah.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--accent-primary), var(--accent-cool));
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* SMOOTH PAGE TRANSITIONS */
+.page {
+    animation: fadeIn var(--transition-base) ease-out;
+}
+
+.page.active {
+    animation: fadeIn var(--transition-base) ease-out;
+}
+
+/* BUTTON INTERACTIONS */
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-icon:active {
+    transform: scale(0.95);
+}
+
+/* CARD INTERACTIONS */
+.card {
+    transform-origin: center top;
+}
+
+.card:active {
+    transform: scale(0.98);
+}
+
+/* SMOOTH SCROLL BEHAVIOR */
+html {
+    scroll-behavior: smooth;
+}
+
+/* TEXT SELECTION ANIMATION */
+::selection {
+    background: var(--accent-primary);
+    color: white;
+}
+
+/* FOCUS VISIBLE STYLES */
+*:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+/* SMOOTH COLOR TRANSITIONS */
+body {
+    transition: background-color var(--transition-base) ease-out,
+                color var(--transition-base) ease-out;
+}
+
+/* SIDEBAR SLIDE ANIMATION */
+.sidebar {
+    will-change: transform;
+}
+
+.sidebar.open {
+    animation: slideInRight var(--transition-base) ease-out;
+}
+
+/* MODAL ANIMATIONS */
+.modal.open {
+    animation: fadeIn var(--transition-fast) ease-out;
+}
+
+.modal-content {
+    animation: slideDown var(--transition-base) ease-out;
+}
+
+/* LOADING ANIMATION */
+.loading-spinner {
+    animation: spin 1s linear infinite;
+    will-change: transform;
+}
+
+/* TOAST ANIMATIONS */
+.toast {
+    animation: slideUp var(--transition-base) ease-out;
+    will-change: transform, opacity;
+}
+
+.toast.removing {
+    animation: slideDown var(--transition-fast) ease-in;
+}
+
+/* AYAH HOVER ANIMATION */
+.ayah {
+    transition: all var(--transition-fast) ease-out;
+    position: relative;
+}
+
+.ayah::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.ayah:hover::after {
+    opacity: 1;
+}
+
+/* ICON ANIMATIONS */
+.btn-icon {
+    will-change: transform;
+}
+
+/* SMOOTH PROGRESS BAR */
+.progress-fill {
+    will-change: width;
+}
+
+/* THEME TOGGLE ANIMATION */
+.btn-icon[id="themeToggle"] {
+    transition: transform var(--transition-base);
+}
+
+.btn-icon[id="themeToggle"]:active {
+    animation: rotate 0.5s ease-in-out;
+}
+
+/* ISLAMIC PATTERN ROTATION */
+.islamic-pattern {
+    animation: rotate 20s linear infinite;
+    transform-origin: center;
+}
+
+/* GLASS MORPHISM EFFECT */
+.glass-card,
+.card {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+}
+
+/* SMOOTH BACKDROP FILTER */
+.navbar,
+.sidebar,
+.reader-controls,
+.audio-player {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* EMOJI ANIMATIONS */
+.hero-icon,
+.about-logo {
+    animation: bounce 2s ease-in-out infinite;
+    will-change: transform;
+}
+
+/* SMOOTH LINK HOVER */
+a {
+    transition: color var(--transition-fast), text-decoration var(--transition-fast);
+}
+
+/* INPUT FOCUS ANIMATION */
+input:focus,
+textarea:focus,
+select:focus {
+    animation: none;
+    transition: border-color var(--transition-fast), 
+                box-shadow var(--transition-fast);
+}
+
+/* SMOOTH CHECKBOX */
+input[type="checkbox"] {
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+input[type="checkbox"]:checked {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+/* SMOOTH GRADIENT ANIMATIONS */
+.hero-title,
+.app-title {
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ACCESSIBILITY - REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* SMOOTH TRANSFORM ORIGIN */
+.btn,
+.card,
+.surah-item {
+    transform-origin: center;
+}
+
+/* SUBTLE ACTIVE STATE */
+.menu-item.active {
+    animation: slideUp var(--transition-fast) ease-out;
+}
+
+/* FOCUS MODE ANIMATION */
+.focus-mode .surah-header {
+    animation: fadeIn var(--transition-slow);
+}
+
+.focus-mode .ayah {
+    animation: fadeIn var(--transition-base);
+}
+
+/* SMOOTH LAYOUT SHIFTS */
+.page {
+    contain: layout style paint;
+}
+
+/* PERFORMANCE OPTIMIZATION */
+.ambient-particle,
+.ambient-bubble {
+    will-change: transform;
+}
+
+.ayah {
+    will-change: background-color, border-color, transform;
+}
+
+/* SKELETON LOADING */
+.skeleton {
+    background: linear-gradient(90deg, 
+        var(--bg-secondary) 25%, 
+        var(--bg-tertiary) 50%, 
+        var(--bg-secondary) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* FLOATING ANIMATION */
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.floating {
+    animation: floating 3s ease-in-out infinite;
+}
+
+/* RIPPLE EFFECT */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* PAGE REVEAL ANIMATION */
+.section {
+    opacity: 0;
+    animation: slideUp var(--transition-base) ease-out forwards;
+}
+
+.section:nth-child(1) { animation-delay: 100ms; }
+.section:nth-child(2) { animation-delay: 200ms; }
+.section:nth-child(3) { animation-delay: 300ms; }
+.section:nth-child(4) { animation-delay: 400ms; }
+
+/* SMOOTH COUNTER ANIMATION */
+.stat-value {
+    transition: color var(--transition-slow);
+}
+
+/* VERSE OF DAY SPECIAL ANIMATION */
+.verse-card {
+    animation: slideUp var(--transition-base) 300ms ease-out backwards;
+}
+
+.verse-card:hover {
+    animation: glow var(--transition-base) ease-in-out;
+}
+
+/* CONTINUE CARD SPECIAL EFFECT */
+.continue-card {
+    animation: slideUp var(--transition-base) 100ms ease-out backwards;
+    border-color: var(--accent-primary);
+}
+
+.continue-card:hover {
+    animation: glow var(--transition-base) ease-in-out infinite;
+}
+
+/* SMOOTH SURAH SELECTION */
+.surah-selector {
+    transition: border-color var(--transition-fast),
+                box-shadow var(--transition-fast),
+                background-color var(--transition-fast);
+}
+
+.surah-selector:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
